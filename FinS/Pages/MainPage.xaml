@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:FinS.Controls"
+             xmlns:micro="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+             xmlns:vm="clr-namespace:FinS.ViewModels"
+             xmlns:data="clr-namespace:FinS.Data"
+             x:Class="FinS.Pages.MainPage"
+             x:DataType="vm:HomeViewModel"
+             Shell.NavBarIsVisible="False">
+
+
+
+    <Grid ColumnDefinitions=".45*, .55*" >
+        <Grid 
+            Grid.Column="0" 
+            RowDefinitions="auto,1*"
+            Margin="2">
+            <Picker Title="Movements in year:" x:Name="picker" Grid.Row="0" SelectedItem="{Binding YearSelected, Mode=TwoWay}" ItemsSource="{Binding Years}"  />
+
+            <micro:ChartView Grid.Row="1" Chart="{Binding BalanceChart}"/>
+            
+        </Grid>
+        <Grid 
+            Grid.Column="1"
+            Grid.RowSpan="2" 
+            ColumnDefinitions=".15*, .30*, .20*, .20*, .15*" 
+            RowDefinitions="auto,1*,auto" 
+            BackgroundColor="#DFD8F7"
+            Margin="2">
+
+
+
+            <Label Grid.Column="0" Grid.Row="0" Text="Time" HorizontalOptions="Center"/>
+            <Label Grid.Column="1" Grid.Row="0" Text="Kategory" HorizontalOptions="Center"/>
+            <Label Grid.Column="2" Grid.Row="0" Text="Amount" HorizontalOptions="Center"/>
+            <Label Grid.Column="3" Grid.Row="0" Text="Balance" HorizontalOptions="Center"/>
+            <Label Grid.Column="4" Grid.Row="0" Text="Currency" HorizontalOptions="Center"/>
+
+
+            <CollectionView Grid.ColumnSpan="5" Grid.Row="1" ItemsSource="{Binding Transactions}" Margin="3,0,3,0">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout ItemSpacing="5" Orientation="Vertical"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="data:FinTransaction">
+                        <Grid  Padding="3" ColumnDefinitions=".15*, .30*, .20*, .20*, .15*" BackgroundColor="White" >
+                            <Label Grid.Column="0" Text="{Binding date}" HorizontalTextAlignment="Center" HorizontalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding kategory}" HorizontalTextAlignment="Center" HorizontalOptions="Center"/>
+                            <Label Grid.Column="2" Text="{Binding amount}" HorizontalTextAlignment="Center" HorizontalOptions="Center"/>
+                            <Label Grid.Column="3" Text="{Binding balance}" HorizontalTextAlignment="Center" HorizontalOptions="Center"/>
+                            <Label Grid.Column="4" Text="{Binding currency}" HorizontalTextAlignment="Center" HorizontalOptions="Center"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <controls:AddNewTransactionControl Grid.Row="2" Grid.ColumnSpan="5"/>
+
+
+        </Grid>
+        <ActivityIndicator 
+            HeightRequest="25"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            IsRunning="{Binding IsLoading}"
+            WidthRequest="25"
+            Color="#512BD4"/>
+    </Grid>
+
+
+
+
+
+
+
+
+
+</ContentPage>

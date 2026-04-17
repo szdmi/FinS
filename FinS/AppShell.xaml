@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FinS.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:FinS"
+    xmlns:pages="clr-namespace:FinS.Pages"
+    Shell.BackgroundColor="Transparent"
+    Shell.FlyoutBackgroundColor="DarkMagenta"
+    Shell.FlyoutBehavior="Locked"
+    Shell.FlyoutWidth="60"
+    
+    Title="FinS">
+
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:MainPage}"
+        Icon="home.png"
+        Route="MainPage" />
+
+    <ShellContent
+    Title="Statistics"
+    ContentTemplate="{DataTemplate pages:NewPage1}"
+    Icon="line_chart_square.png"
+    Route="Statistics" />
+
+</Shell>

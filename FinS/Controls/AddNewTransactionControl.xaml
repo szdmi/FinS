@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FinS.ViewModels"
+             x:DataType="vm:HomeViewModel"
+             x:Class="FinS.Controls.AddNewTransactionControl"
+             >
+
+    <Grid ColumnDefinitions="auto,2*,2*,1*,auto,auto" >
+        <ImageButton Source="plus_square.png" 
+                 
+                     Command="{Binding Source={x:RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=CreateTransactionCommand}"
+             Margin="2" CornerRadius="5" 
+             Grid.Column="0" 
+             HorizontalOptions="Start" VerticalOptions="Start"
+             WidthRequest="15" HeightRequest="15"/>
+        <Picker  x:Name="ChoseCategory" Grid.Column="1" 
+                 ItemsSource="{Binding Categories}" 
+                 SelectedItem="{Binding NewTransaction.kategory}"
+                 IsVisible="{Binding CreatingTransaction}" IsEnabled="{Binding CreatingTransaction}"/>
+        <Entry   x:Name="SetAmount" Grid.Column="2"
+                 Text="{Binding TransactionAmount}"
+                 IsVisible="{Binding CreatingTransaction}" IsEnabled="{Binding CreatingTransaction}"/>
+        <Picker  x:Name="ChoseCurrency" Grid.Column="3" 
+                 ItemsSource="{Binding Currencies}" 
+                 SelectedItem="{Binding NewTransaction.currency}"
+                 
+                 IsVisible="{Binding CreatingTransaction}" IsEnabled="{Binding CreatingTransaction}"/>
+        <ImageButton Source="check_square.png" Margin="2" 
+                     IsVisible="{Binding CreatingTransaction}" IsEnabled="{Binding CreatingTransaction}"
+                     Command="{Binding Source={x:RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=AddTransactionCommand}"
+                    
+             CornerRadius="5"
+             Grid.Column="4" 
+             HorizontalOptions="Start" VerticalOptions="Start"
+             WidthRequest="15" HeightRequest="15"/>
+        <ImageButton Source="x.png" Margin="2" CornerRadius="5"
+                     IsVisible="{Binding CreatingTransaction}" IsEnabled="{Binding CreatingTransaction}"
+                     Command="{Binding Source={x:RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=CancelTransactionCommand}"
+             Grid.Column="5" 
+             HorizontalOptions="Start" VerticalOptions="Start"
+             WidthRequest="15" HeightRequest="15"/>
+    </Grid>
+</ContentView>
